@@ -120,4 +120,7 @@
 @media (max-width: 560px) {
   .hagz__bar { gap: 0.4rem 0.8rem; font-size: 0.75rem; }
   .hagz__bar li span { width: 19px; height: 19px; font-size: 0.66rem; }
+  /* أربعة في السطر أحسن من صفوف متفاوتة الطول */
+  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hagz__times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

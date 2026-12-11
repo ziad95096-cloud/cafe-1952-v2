@@ -15,6 +15,9 @@
   margin-bottom: 1.4rem;
   background: linear-gradient(var(--waraq-2) 78%, rgba(235, 225, 203, 0));
   scrollbar-width: none;
+  /* حافة بتخفف: بتقول للزائر إن فيه تبويبات لسه على الشمال */
+  mask-image: linear-gradient(to left, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 92%, transparent 100%);
 }
 .raft::-webkit-scrollbar { display: none; }
 
