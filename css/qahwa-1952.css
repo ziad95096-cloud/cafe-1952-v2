@@ -286,7 +286,10 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ---------- الفصول ---------- */
-.fasl { padding: clamp(3rem, 7vw, 6rem) 0; }
+.fasl { padding: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 78px; }
+
+/* درج الطلب ثابت تحت، فبنسيب مساحة في آخر الصفحة عشان ما يغطّيش حاجة */
+body.is-traya { padding-bottom: 92px; }
 .fasl--hamasa { background: var(--waraq); }
 .fasl--menyu { background: var(--waraq-2); border-block: 1px solid var(--khat); }
 .fasl--hagz { background: var(--akhdar); color: var(--waraq); }

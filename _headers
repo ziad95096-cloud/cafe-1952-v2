@@ -1,10 +1,10 @@
 # رؤوس Cloudflare Pages
-# الخطوط والصور ما بتتغيرش، فالمتصفح بيحتفظ بيها سنة. الصفحة نفسها لأ.
+# الخطوط والصور ما بتتغيرش، فالمتصفح بيحتفظ بيها سنة.
+# ملاحظة: قاعدة /* مش بتحط Cache-Control عشان ما تتعارضش مع قاعدة /assets/*
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*
-  Cache-Control: public, max-age=600
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

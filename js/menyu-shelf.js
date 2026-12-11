@@ -64,6 +64,7 @@
     trayaCount.textContent = ar(t.n) + " " + (t.n === 1 ? "صنف" : "أصناف");
     trayaSum.textContent = ar(t.sum) + " ج";
     traya.hidden = t.n === 0;
+    document.body.classList.toggle("is-traya", t.n > 0);
     /* بنستنى فريم عشان الانتقال يشتغل بعد ما العنصر يظهر */
     requestAnimationFrame(function () { traya.classList.toggle("is-fateh", t.n > 0); });
   }
