@@ -1,0 +1,123 @@
+/* ==========================================================================
+   حجز الترابيزة — تلات خطوات
+   الخطوة اللي بتخلص بتسيب مكانها لللي بعدها، مفيش صفحة تانية ومفيش حساب.
+   ========================================================================== */
+
+.hagz {
+  max-width: 780px;
+  margin-inline: auto;
+  background: rgba(244, 236, 220, 0.055);
+  border: 1px solid rgba(244, 236, 220, 0.16);
+  border-radius: 6px;
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+
+.hagz__bar {
+  list-style: none;
+  display: flex; flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin: 0 0 1.5rem; padding: 0 0 0.9rem;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.14);
+  font-size: 0.82rem;
+  color: rgba(244, 236, 220, 0.5);
+}
+.hagz__bar li { display: flex; align-items: center; gap: 0.5rem; }
+.hagz__bar span {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+}
+.hagz__bar li.is-on { color: var(--waraq); }
+.hagz__bar li.is-khallas { color: var(--nohas); }
+.hagz__bar li.is-khallas span { background: var(--nohas); border-color: var(--nohas); color: #fff; }
+
+.hagz__step { border: 0; margin: 0; padding: 0; display: none; }
+.hagz__step.is-on { display: block; animation: hagz-fih 0.25s ease; }
+@keyframes hagz-fih {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.hagz__step legend {
+  font-family: "Kufam", sans-serif; font-weight: 800;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- الأزرار الصغيرة (عدد الأفراد / الأيام / الساعات) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font: inherit; font-size: 0.9rem;
+  min-width: 44px;
+  padding: 0.45em 0.7em;
+  border: 1px solid rgba(244, 236, 220, 0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--waraq);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.chip:hover { border-color: var(--nohas); }
+.chip.is-on { background: var(--waraq); color: var(--akhdar); border-color: var(--waraq); font-weight: 700; }
+.chip[disabled] { opacity: 0.32; cursor: not-allowed; text-decoration: line-through; }
+
+.hagz__days {
+  display: flex; gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  scrollbar-width: none;
+}
+.hagz__days::-webkit-scrollbar { display: none; }
+.hagz__days .chip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.1em; min-width: 74px; }
+.hagz__days .chip b { font-weight: 700; font-size: 0.88rem; }
+.hagz__days .chip small { font-size: 0.7rem; opacity: 0.75; }
+
+.hagz__times { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.hagz__times .chip { font-variant-numeric: tabular-nums; }
+
+.hagz__hint { font-size: 0.78rem; color: rgba(244, 236, 220, 0.62); line-height: 1.6; margin: 0.8rem 0 0; max-width: 60ch; }
+.hagz__hint.is-ghalat { color: #f0b3a3; }
+
+/* ---------- خطوة الاسم ---------- */
+.hagz__field { display: block; margin-bottom: 0.85rem; }
+.hagz__field > span { display: block; font-size: 0.82rem; color: rgba(244, 236, 220, 0.75); margin-bottom: 0.25rem; }
+.hagz__field em { font-style: normal; opacity: 0.6; }
+.hagz__field input {
+  width: 100%;
+  font: inherit; font-size: 0.95rem;
+  padding: 0.6em 0.7em;
+  background: rgba(244, 236, 220, 0.07);
+  border: 1px solid rgba(244, 236, 220, 0.26);
+  border-radius: 4px;
+  color: var(--waraq);
+}
+.hagz__field input::placeholder { color: rgba(244, 236, 220, 0.35); }
+.hagz__field input:focus { border-color: var(--nohas); outline: none; }
+.hagz__field input.is-ghalat { border-color: #d9755c; }
+
+.hagz__khulasa {
+  margin: 1.1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--nohas);
+  background: rgba(244, 236, 220, 0.06);
+  border-radius: 3px;
+}
+.hagz__khulasa-t { margin: 0 0 0.25rem; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--nohas); }
+.hagz__khulasa p[data-khulasa-line] { margin: 0; font-size: 0.92rem; line-height: 1.7; }
+
+.hagz__nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+.fasl--hagz .zorr { border-color: rgba(244, 236, 220, 0.4); color: var(--waraq); }
+.fasl--hagz .zorr--solid { background: var(--waraq); color: var(--akhdar); border-color: var(--waraq); }
+.fasl--hagz .zorr--solid:hover { background: var(--nohas); border-color: var(--nohas); color: #fff; }
+.fasl--hagz .zorr--ghost:hover { background: rgba(244, 236, 220, 0.14); color: var(--waraq); }
+.fasl--hagz .zorr:hover { background: rgba(244, 236, 220, 0.14); color: var(--waraq); }
+.fasl--hagz .zorr--solid:hover { background: var(--nohas); color: #fff; }
+
+.hagz__alt { font-size: 0.84rem; color: rgba(244, 236, 220, 0.66); margin: 1.3rem 0 0; }
+.hagz__alt a { color: var(--nohas); text-underline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .hagz__bar { gap: 0.4rem 0.8rem; font-size: 0.75rem; }
+  .hagz__bar li span { width: 19px; height: 19px; font-size: 0.66rem; }
+}
