@@ -1,0 +1,224 @@
+/* ==========================================================================
+   رف المنيو + درج الطلب
+   المنيو مقسوم تصنيفات (زي ما بنشوفه في محلات القهوة الأونلاين) لكن السعر
+   جنب الصنف على طول، مش مخفي ورا صفحة تانية.
+   ========================================================================== */
+
+.raft {
+  position: sticky;
+  top: 68px;                 /* تحت الهيدر الثابت */
+  z-index: 20;
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+  margin-bottom: 1.4rem;
+  background: linear-gradient(var(--waraq-2) 78%, rgba(235, 225, 203, 0));
+  scrollbar-width: none;
+}
+.raft::-webkit-scrollbar { display: none; }
+
+.raft__tab {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font: inherit; font-size: 0.88rem;
+  padding: 0.42em 0.9em;
+  border: 1px solid var(--khat);
+  border-radius: 999px;
+  background: rgba(244, 236, 220, 0.7);
+  color: var(--hibr);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.raft__tab i {
+  font-style: normal; font-size: 0.72rem;
+  color: var(--ramadi);
+  font-variant-numeric: tabular-nums;
+}
+.raft__tab:hover { border-color: var(--nohas); }
+.raft__tab.is-on {
+  background: var(--akhdar);
+  border-color: var(--akhdar);
+  color: var(--waraq);
+}
+.raft__tab.is-on i { color: rgba(244, 236, 220, 0.66); }
+
+/* ---------- السطور ---------- */
+.sotoor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.6rem;
+}
+.sotoor__head {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nohas);
+  margin: 1.2rem 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--khat);
+}
+.sotoor__head:first-child { margin-top: 0; }
+.sotoor__head em {
+  font-style: normal; font-size: 0.72rem; color: var(--ramadi);
+  margin-inline-start: 0.5em;
+}
+.sotoor__list { list-style: none; margin: 0; padding: 0; display: contents; }
+
+.sanf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px dotted rgba(27, 26, 21, 0.2);
+}
+.sanf__main h4 { font-size: 1rem; font-weight: 700; margin: 0; }
+.sanf__main p { margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--ramadi); line-height: 1.5; }
+.sanf__price {
+  font-family: "Kufam", sans-serif; font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--akhdar);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sanf__price small { font-size: 0.7em; font-weight: 400; color: var(--ramadi); }
+
+.sanf__add {
+  font: inherit; font-size: 0.78rem;
+  min-width: 54px;
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--khat);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--akhdar);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.sanf__add:hover { background: var(--akhdar); border-color: var(--akhdar); color: var(--waraq); }
+.sanf__add.is-fi { background: var(--nohas); border-color: var(--nohas); color: #fff; }
+
+.sanf.is-makhfi { display: none; }
+
+.sotoor__note {
+  margin: 1.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ramadi);
+  max-width: 68ch;
+}
+
+/* ---------- درج الطلب ---------- */
+.traya {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 45;
+  padding: 0 var(--misaha) calc(0.8rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.traya__in {
+  pointer-events: auto;
+  max-width: 620px;
+  margin-inline: auto;
+  display: flex; align-items: center; gap: 0.8rem;
+  background: var(--akhdar);
+  color: var(--waraq);
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  box-shadow: 0 14px 30px -12px rgba(22, 40, 31, 0.7);
+  transform: translateY(120%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.traya.is-fateh .traya__in { transform: none; }
+
+.traya__txt { display: flex; flex-direction: column; line-height: 1.25; margin-inline-end: auto; }
+.traya__count { margin: 0; font-size: 0.74rem; color: rgba(244, 236, 220, 0.7); }
+.traya__sum { margin: 0; font-family: "Kufam", sans-serif; font-weight: 800; font-size: 1.02rem; }
+
+.traya__see,
+.traya__send {
+  font: inherit; font-size: 0.84rem;
+  padding: 0.5em 0.95em;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 236, 220, 0.35);
+  background: transparent; color: var(--waraq);
+  cursor: pointer;
+}
+.traya__send { background: var(--nohas); border-color: var(--nohas); color: #fff; font-weight: 500; }
+.traya__see:hover { background: rgba(244, 236, 220, 0.12); }
+
+/* ---------- شاشة الطلب ---------- */
+.talab {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: end center;
+  background: rgba(22, 40, 31, 0.5);
+  backdrop-filter: blur(2px);
+  padding: 0;
+}
+.talab[hidden] { display: none; }
+
+.talab__sheet {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--waraq);
+  border-radius: 10px 10px 0 0;
+  padding: 1.3rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 40px -20px rgba(22, 40, 31, 0.6);
+}
+.talab__sheet h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+
+.talab__x {
+  position: absolute; inset-inline-end: 0.8rem; top: 0.7rem;
+  width: 34px; height: 34px;
+  border: 1px solid var(--khat); border-radius: 50%;
+  background: transparent; color: var(--hibr);
+  font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+
+.talab__list { list-style: none; margin: 0 0 0.9rem; padding: 0; display: grid; gap: 0.1rem; }
+.talab__list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted rgba(27, 26, 21, 0.2);
+  font-size: 0.92rem;
+}
+.talab__list .qty { display: flex; align-items: center; gap: 0.3rem; }
+.talab__list .qty button {
+  width: 26px; height: 26px;
+  border: 1px solid var(--khat); border-radius: 50%;
+  background: transparent; color: var(--hibr);
+  font: inherit; line-height: 1; cursor: pointer;
+}
+.talab__list .qty b { min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.talab__list .line-sum { font-family: "Kufam", sans-serif; font-weight: 700; color: var(--akhdar); white-space: nowrap; }
+.talab__list .drop {
+  border: 0; background: transparent; color: var(--ramadi);
+  font-size: 0.78rem; cursor: pointer; text-decoration: underline;
+}
+
+.talab__total {
+  display: flex; justify-content: space-between;
+  font-family: "Kufam", sans-serif; font-weight: 800;
+  font-size: 1.1rem; margin: 0 0 0.4rem;
+  padding-top: 0.7rem; border-top: 1px solid var(--khat);
+}
+.talab__note { font-size: 0.78rem; color: var(--ramadi); margin: 0 0 1rem; }
+.talab__acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.talab__acts .zorr { flex: 1 1 auto; }
+
+@media (min-width: 640px) {
+  .talab { place-items: center; padding: 1.5rem; }
+  .talab__sheet { border-radius: 8px; }
+}
+
+@media (max-width: 760px) {
+  .sotoor { grid-template-columns: 1fr; }
+  .raft { top: 60px; }
+  .sanf { gap: 0.7rem; }
+  .sanf__main p { font-size: 0.75rem; }
+}
