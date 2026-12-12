@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var JAWAL = (document.body.dataset.wa || "").trim();
+  var NAMOZAG = "https://ziad-3lam.pages.dev";
 
   var kolElsotoor = document.querySelectorAll(".sanf");
   if (!kolElsotoor.length) return;
@@ -120,24 +120,6 @@
     ersimTraya();
   }
 
-  /* ---------- نص الواتساب ---------- */
-  function talabText() {
-    var lines = ["طلب من كافيه ١٩٥٢"];
-    Object.keys(talab).forEach(function (k) {
-      var r = talab[k];
-      lines.push("• " + ar(r.qty) + " × " + k + " — " + ar(r.qty * r.price) + " ج");
-    });
-    lines.push("الإجمالي: " + ar(ijma3().sum) + " ج");
-    lines.push("(الطلب من الموقع)");
-    return lines.join("\n");
-  }
-
-  function eftahWhatsApp(text) {
-    /* wa.me ما بتحبش %0A في بعض المتصفحات القديمة، encodeURIComponent آمن */
-    var url = "https://wa.me/" + JAWAL + "?text=" + encodeURIComponent(text);
-    window.open(url, "_blank", "noopener");
-  }
-
   /* ---------- الأحداث ---------- */
   Array.prototype.forEach.call(kolElsotoor, function (li) {
     var btn = li.querySelector("[data-add]");
@@ -165,9 +147,10 @@
       if (x) x.focus();
     });
 
+    /* «راجع الطلب» بيفتح نفس الشيت، لأن مفيش إرسال في النموذج */
     document.querySelector("[data-traya-send]").addEventListener("click", function () {
       if (!ijma3().n) return;
-      eftahWhatsApp(talabText());
+      document.querySelector("[data-traya-see]").click();
     });
   }
 
@@ -178,10 +161,6 @@
     sheet.querySelector("[data-talab-close]").addEventListener("click", sufoor);
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !sheet.hidden) sufoor();
-    });
-    sheet.querySelector("[data-talab-send]").addEventListener("click", function () {
-      if (!ijma3().n) return;
-      eftahWhatsApp(talabText());
     });
     sheet.querySelector("[data-talab-clear]").addEventListener("click", function () {
       talab = {};
@@ -200,3 +179,4 @@
   /* TODO(زياد): لما يبقى فيه مخزون حقيقي، نعلّم على الأصناف اللي خلصت
      بدل ما نسيبها قابلة للإضافة. */
 })();
+

@@ -123,9 +123,29 @@ img { max-width: 100%; height: auto; display: block; }
 .zorr--ghost:hover { background: var(--hibr); color: var(--waraq); }
 .zorr--big { min-height: 54px; padding: 0 1.6rem; font-size: 1.02rem; }
 
+/* ---------- شريط النموذج ---------- */
+
+/* ثابت فوق، والهيدر بيتزح تحته بمقدار ارتفاعه (المتغير بيتقاس في
+   haraka-safha.js) عشان الاتنين يبانوا مع بعض وقت السكرول. */
+.namozag-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--namozag-h, 40px);
+  padding: 6px var(--misaha);
+  background: var(--hibr);
+  color: var(--waraq);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
 /* ---------- الهيدر ---------- */
 .shatr {
-  position: sticky; top: 0; z-index: 40;
+  position: sticky; top: var(--namozag-h, 40px); z-index: 40;
   background: rgba(244, 236, 220, 0.86);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--khat);
@@ -470,3 +490,4 @@ body.is-traya { padding-bottom: 92px; }
   .sharit__track { animation: none; }
   .tala3 { opacity: 1; transform: none; transition: none; }
 }
+

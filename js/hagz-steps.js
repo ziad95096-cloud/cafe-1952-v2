@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var JAWAL = (document.body.dataset.wa || "").trim();
+  var NAMOZAG = "https://ziad-3lam.pages.dev";
   var S = window.SMOUHA;
   if (!S) return;
 
@@ -137,21 +137,6 @@
   }
 
   /* ---------- الواتساب ---------- */
-  function hagzText() {
-    var y = ayyam[hal.day];
-    var tarikh = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long" }).format(y.date);
-    var lines = [
-      "حجز ترابيزة في كافيه ١٩٥٢",
-      "عدد الأفراد: " + S.beAr(hal.guests),
-      "اليوم: " + tarikh,
-      "الساعة: " + S.waqt(hal.time)
-    ];
-    if (hal.name) lines.push("الاسم: " + hal.name);
-    if (hal.phone) lines.push("الموبايل: " + hal.phone);
-    if (hal.note) lines.push("ملاحظة: " + hal.note);
-    return lines.join("\n");
-  }
-
   function ghalat(msg) {
     formHint.hidden = false;
     formHint.textContent = msg;
@@ -198,17 +183,14 @@
       return ghalat("اكتب اسم الحجز، عشان نعرف ننده عليك.");
     }
 
-    var url = "https://wa.me/" + JAWAL + "?text=" + encodeURIComponent(hagzText());
-    window.open(url, "_blank", "noopener");
-
+    /* الصفحة نموذج، فالحجز ما بيتبعتش لأي مكان ومفيش رقم وراه.
+       بنقول ده صريح بدل ما نفتح واتساب على رقم حقيقي. */
     formHint.hidden = false;
     formHint.classList.remove("is-ghalat");
-    formHint.innerHTML = "لو الواتساب ما فتحش لوحده، اضغط على اللينك ده: ";
+    formHint.textContent = "دي صفحة نموذج — الحجز مش بيتبعت. الملخص اللي فوق ده شكله في الموقع الحقيقي. ";
     var a = document.createElement("a");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "فتح الحجز على واتساب";
+    a.href = NAMOZAG;
+    a.textContent = "اطلب نموذج زي ده";
     a.style.color = "inherit";
     a.style.textDecoration = "underline";
     formHint.appendChild(a);
@@ -228,3 +210,4 @@
   /* TODO(زياد): لو المكان بياخد حجوزات من تطبيق تاني، لازم نمنع نفس
      الوقت هنا كمان. دلوقتي مفيش مصدر مواعيد مشغولة. */
 })();
+

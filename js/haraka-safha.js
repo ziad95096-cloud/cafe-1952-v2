@@ -5,6 +5,16 @@
   "use strict";
 
   var shatr = document.getElementById("shatr");
+  var namozag = document.querySelector(".namozag-bar");
+
+  /* ارتفاع الشريط بيتقاس بالبكسل، عشان الهيدر يثبت تحته بالظبط
+     حتى لو الكلام لف على سطرين على شاشة ضيقة. */
+  function qisNamozag() {
+    if (!namozag) return;
+    document.documentElement.style.setProperty("--namozag-h", namozag.offsetHeight + "px");
+  }
+  qisNamozag();
+  window.addEventListener("resize", qisNamozag);
 
   function ersimShatr() {
     if (!shatr) return;
@@ -38,3 +48,4 @@
     Array.prototype.forEach.call(yetla3, function (el) { el.classList.add("is-zahir"); });
   }, 1500);
 })();
+
